@@ -1,20 +1,24 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./useAuth";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import "../../firebase"; // Make sure you have a firebase.js config file
 import "./LoginPage.css";
 
 export default function LoginPage() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { login } = useAuth();
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (login(username, password)) {
+    setError("");
+    const auth = getAuth();
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
       navigate("/dashboard");
-    } else {
-      alert("Invalid credentials");
+    } catch (err) {
+      setError("Invalid credentials");
     }
   };
 
@@ -23,18 +27,23 @@ export default function LoginPage() {
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          type="email"
+          placeholder="Email"
+          value={email}
+          autoComplete="username"
+          onChange={(e) => setEmail(e.target.value)}
         />
         <input
           type="password"
           placeholder="Password"
           value={password}
+          autoComplete="current-password"
           onChange={(e) => setPassword(e.target.value)}
         />
         <button type="submit">Login</button>
+        {error && (
+          <div style={{ color: "#ff4c4c", marginTop: "1rem" }}>{error}</div>
+        )}
       </form>
     </div>
   );
