@@ -1,0 +1,55 @@
+.workout-container {
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: 40px auto;
+  background: linear-gradient(145deg, #ffffff, #f4f4f4);
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #ff4b2b; /* matches navbar red */
+}
+
+.workout-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #222;
+  letter-spacing: 1px;
+}
+
+.workout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workout-form input {
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.workout-form input:focus {
+  outline: none;
+  border-color: #ff4b2b;
+  box-shadow: 0 0 6px rgba(255, 75, 43, 0.3);
+}
+
+.submit-btn {
+  padding: 12px;
+  background: linear-gradient(90deg, #ff4b2b, #ff416c);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(255, 65, 108, 0.4);
+}
